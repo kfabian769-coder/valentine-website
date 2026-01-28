@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Valentine’s Date Invitation</title>
+
+  <!-- iOS friendly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+      color: #333;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 40px 20px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #e63946;
+      font-size: 2.5em;
+    }
+
+    h2 {
+      margin-top: 10px;
+      color: #ff6f91;
+    }
+
+    .details {
+      margin: 30px 0;
+      font-size: 1.1em;
+    }
+
+    .timeline {
+      text-align: left;
+      margin: 30px auto;
+      max-width: 500px;
+    }
+
+    .timeline li {
+      margin: 10px 0;
+      list-style: none;
+      padding-left: 10px;
+      border-left: 3px solid #ff6f91;
+    }
+
+    .footer {
+      margin-top: 40px;
+      font-size: 1.2em;
+      color: #e63946;
+    }
+
+    .heart {
+      font-size: 2em;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    /* YES / NO buttons */
+    .choices {
+      margin-top: 25px;
+    }
+
+    button {
+      padding: 12px 25px;
+      margin: 10px;
+      font-size: 1.1em;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .yes {
+      background-color: #ff6f91;
+      color: white;
+    }
+
+    .no {
+      background-color: #ddd;
+      color: #333;
+      position: relative;
+    }
+
+    #response {
+      margin-top: 25px;
+      font-size: 1.3em;
+      color: #e63946;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>💌 A Valentine’s Date Invitation 💌</h1>
+    <h2>For Eyrish Curl</h2>
+
+    <div class="details">
+      <p><strong>📅 Date:</strong> February 14</p>
+      <p><strong>📍 Location:</strong> Pampanga</p>
+    </div>
+
+    <h2>✨ Our Planned Day ✨</h2>
+
+    <ul class="timeline">
+      <li><strong>8:00 AM</strong> – House pick up & meet her mom</li>
+      <li><strong>10:00 AM</strong> – Roam around Pampanga</li>
+      <li><strong>11:30 AM</strong> – Lunch at Subway</li>
+      <li><strong>12:00 PM</strong> – Cinema date 🎬</li>
+      <li><strong>2:00 PM</strong> – Check in at Airbnb</li>
+      <li><strong>2:30 PM</strong> – Bake a cake together 🍰</li>
+      <li><strong>3:10 PM</strong> – Arcade fun 🎮</li>
+      <li><strong>4:00 PM</strong> – Indoor skating at Kim’s Mall ⛸️</li>
+      <li><strong>7:00 PM</strong> – Dinner at Yellow Chicken 🍗</li>
+      <li><strong>8:00 PM</strong> – Back to Airbnb to rest & chill</li>
+      <li><strong>11:30 PM</strong> – Bar till late 🍸</li>
+    </ul>
+
+    <div class="footer">
+      <p>Will you be my Valentine? 💖</p>
+      <div class="heart">❤️</div>
+
+      <div class="choices">
+        <button class="yes" onclick="sayYes()">Yes 💕</button>
+        <button class="no" onclick="moveNo()">No 🙈</button>
+      </div>
+
+      <div id="response">
+        Yay! 💖 I can’t wait to spend Valentine’s Day with you 🥰
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function sayYes() {
+      document.getElementById("response").style.display = "block";
+    }
+
+    function moveNo() {
+      const btn = document.querySelector(".no");
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+  </script>
+
+</body>
+</html>
